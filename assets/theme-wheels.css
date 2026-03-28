@@ -1,0 +1,2203 @@
+/* ==========================================================================
+   Theme Wheels - Luxury Automotive Alloy Wheel Store
+   Main Stylesheet — Production Build
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  --wheels-bg-primary: #0B0B0B;
+  --wheels-bg-secondary: #111111;
+  --wheels-bg-card: rgba(255, 255, 255, 0.04);
+  --wheels-accent: #E10600;
+  --wheels-accent-hover: #FF2D2D;
+  --wheels-accent-glow: rgba(225, 6, 0, 0.3);
+  --wheels-metal: #2E2E2E;
+  --wheels-metal-light: #3A3A3A;
+  --wheels-text: #FFFFFF;
+  --wheels-text-secondary: #CCCCCC;
+  --wheels-text-muted: #888888;
+  --wheels-border: rgba(255, 255, 255, 0.08);
+  --wheels-border-hover: rgba(225, 6, 0, 0.5);
+  --wheels-font-heading: 'Rajdhani', sans-serif;
+  --wheels-font-body: 'Inter', sans-serif;
+  --wheels-radius: 4px;
+  --wheels-radius-lg: 8px;
+  --wheels-radius-xl: 12px;
+  --wheels-transition: 0.3s ease;
+  --wheels-transition-slow: 0.5s ease;
+  --wheels-shadow-glow: 0 0 30px var(--wheels-accent-glow);
+  --wheels-shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --wheels-container-max: 1400px;
+  --wheels-section-padding: 100px;
+  --wheels-glass-bg: rgba(255, 255, 255, 0.03);
+  --wheels-glass-border: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base / Reset — Shopify Horizon Theme Overrides
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+body.template-index,
+body.template-collection,
+body.template-product,
+body.template-cart,
+body.template-page {
+  background-color: var(--wheels-bg-primary) !important;
+  color: var(--wheels-text) !important;
+  font-family: var(--wheels-font-body) !important;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main,
+#MainContent,
+.main-content,
+[role="main"] {
+  background-color: var(--wheels-bg-primary) !important;
+  color: var(--wheels-text) !important;
+}
+
+body [class*="color-scheme"] {
+  --color-background: 11, 11, 11;
+  --color-foreground: 255, 255, 255;
+  --color-accent: 225, 6, 0;
+}
+
+a {
+  color: var(--wheels-text);
+  text-decoration: none;
+  transition: color var(--wheels-transition);
+}
+
+a:hover {
+  color: var(--wheels-accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   31. Custom Scrollbar
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wheels-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--wheels-metal-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wheels-accent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wheels-metal-light) var(--wheels-bg-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Container
+   -------------------------------------------------------------------------- */
+.wheels-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+.wheels-heading {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--wheels-text);
+  line-height: 1.1;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 16px;
+}
+
+.wheels-subheading {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--wheels-text-secondary);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  margin: 0 0 12px;
+}
+
+.wheels-text {
+  font-family: var(--wheels-font-body);
+  font-weight: 400;
+  color: var(--wheels-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+
+.wheels-accent-text {
+  color: var(--wheels-accent);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   29. Section Titles
+   -------------------------------------------------------------------------- */
+.wheels-section-title {
+  text-align: center;
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: var(--wheels-text);
+  margin: 0 0 48px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.wheels-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--wheels-accent), transparent);
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   28. Red Line Divider
+   -------------------------------------------------------------------------- */
+.wheels-divider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--wheels-accent), transparent);
+  margin: 40px 0;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons
+   -------------------------------------------------------------------------- */
+.wheels-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 48px;
+  background-color: var(--wheels-accent);
+  color: var(--wheels-text);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 2px solid var(--wheels-accent);
+  border-radius: var(--wheels-radius);
+  cursor: pointer;
+  transition: background-color var(--wheels-transition),
+              box-shadow var(--wheels-transition),
+              transform var(--wheels-transition);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wheels-btn-primary:hover {
+  background-color: var(--wheels-accent-hover);
+  border-color: var(--wheels-accent-hover);
+  color: var(--wheels-text);
+  box-shadow: var(--wheels-shadow-glow);
+  transform: translateY(-2px);
+}
+
+.wheels-btn-primary:active {
+  transform: translateY(0);
+}
+
+.wheels-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 48px;
+  background-color: transparent;
+  color: var(--wheels-accent);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 2px solid var(--wheels-accent);
+  border-radius: var(--wheels-radius);
+  cursor: pointer;
+  transition: background-color var(--wheels-transition),
+              color var(--wheels-transition),
+              box-shadow var(--wheels-transition),
+              transform var(--wheels-transition);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wheels-btn-secondary:hover {
+  background-color: var(--wheels-accent);
+  color: var(--wheels-text);
+  box-shadow: var(--wheels-shadow-glow);
+  transform: translateY(-2px);
+}
+
+.wheels-btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   6. Carbon Fiber Texture
+   -------------------------------------------------------------------------- */
+.wheels-carbon-bg {
+  position: relative;
+  background-color: var(--wheels-bg-secondary);
+}
+
+.wheels-carbon-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.01) 2px,
+      rgba(255, 255, 255, 0.01) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wheels-carbon-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Glassmorphism Cards
+   -------------------------------------------------------------------------- */
+.wheels-glass-card {
+  background: var(--wheels-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--wheels-glass-border);
+  border-radius: var(--wheels-radius-xl);
+  padding: 32px;
+  transition: border-color var(--wheels-transition),
+              box-shadow var(--wheels-transition);
+}
+
+.wheels-glass-card:hover {
+  border-color: var(--wheels-border-hover);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   8. Section Base
+   -------------------------------------------------------------------------- */
+.wheels-section {
+  padding: var(--wheels-section-padding) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   9. Hero 3D Section
+   -------------------------------------------------------------------------- */
+.wheels-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--wheels-bg-primary);
+}
+
+.wheels-hero #hero-wheel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.wheels-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 11, 0.4) 0%,
+    rgba(11, 11, 11, 0.1) 40%,
+    rgba(11, 11, 11, 0.6) 80%,
+    rgba(11, 11, 11, 0.95) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wheels-hero__content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 24px;
+}
+
+.wheels-hero__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  color: var(--wheels-text);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.wheels-hero__subtitle {
+  font-family: var(--wheels-font-body);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--wheels-text-secondary);
+  margin: 0 0 40px;
+  line-height: 1.6;
+}
+
+.wheels-hero__buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.wheels-hero__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wheels-hero__particles span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--wheels-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: fadeIn 2s ease-in-out infinite;
+}
+
+.wheels-hero__particles span:nth-child(odd) {
+  animation-delay: 0.5s;
+  animation-duration: 3s;
+}
+
+.wheels-hero__particles span:nth-child(even) {
+  animation-delay: 1.2s;
+  animation-duration: 2.5s;
+}
+
+/* --------------------------------------------------------------------------
+   21. Scroll Indicator
+   -------------------------------------------------------------------------- */
+.wheels-scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--wheels-text-muted);
+  font-family: var(--wheels-font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.wheels-scroll-indicator__arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--wheels-accent);
+  border-bottom: 2px solid var(--wheels-accent);
+  transform: rotate(45deg);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: rotate(45deg) translate(0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(45deg) translate(6px, 6px);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Wheel Categories
+   -------------------------------------------------------------------------- */
+.wheels-categories {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-primary);
+  position: relative;
+}
+
+.wheels-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.wheels-category-card {
+  position: relative;
+  border-radius: var(--wheels-radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  border: 1px solid var(--wheels-border);
+  transition: border-color var(--wheels-transition),
+              box-shadow var(--wheels-transition),
+              transform var(--wheels-transition);
+}
+
+.wheels-category-card:hover {
+  border-color: var(--wheels-border-hover);
+  box-shadow: 0 0 30px var(--wheels-accent-glow);
+  transform: scale(1.03);
+}
+
+.wheels-category-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--wheels-transition-slow);
+}
+
+.wheels-category-card:hover .wheels-category-card__image {
+  transform: scale(1.1);
+}
+
+.wheels-category-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 11, 0) 0%,
+    rgba(11, 11, 11, 0.3) 50%,
+    rgba(11, 11, 11, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.wheels-category-card__title {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 2;
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  color: var(--wheels-text);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. Featured Wheels / Product Cards
+   -------------------------------------------------------------------------- */
+.wheels-featured {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-secondary);
+  position: relative;
+}
+
+.wheels-featured__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.wheels-product-card {
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius-lg);
+  overflow: hidden;
+  transition: transform var(--wheels-transition),
+              box-shadow var(--wheels-transition),
+              border-color var(--wheels-transition);
+  position: relative;
+}
+
+.wheels-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  border-color: var(--wheels-border-hover);
+}
+
+.wheels-product-card__image-container {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--wheels-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheels-product-card__image {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  transition: transform var(--wheels-transition-slow);
+}
+
+.wheels-product-card:hover .wheels-product-card__image {
+  animation: wheelSpin 4s linear infinite;
+}
+
+.wheels-product-card__body {
+  padding: 20px;
+}
+
+.wheels-product-card__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  color: var(--wheels-text);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.wheels-product-card__price {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--wheels-accent);
+  margin: 0 0 4px;
+}
+
+.wheels-product-card__price-compare {
+  font-size: 0.9rem;
+  color: var(--wheels-text-muted);
+  text-decoration: line-through;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.wheels-product-card__atc {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  margin-top: 16px;
+  background-color: var(--wheels-accent);
+  color: var(--wheels-text);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: var(--wheels-radius);
+  cursor: pointer;
+  transition: background-color var(--wheels-transition),
+              box-shadow var(--wheels-transition);
+  text-align: center;
+}
+
+.wheels-product-card__atc:hover {
+  background-color: var(--wheels-accent-hover);
+  box-shadow: var(--wheels-shadow-glow);
+}
+
+/* --------------------------------------------------------------------------
+   25. Badges
+   -------------------------------------------------------------------------- */
+.wheels-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 50px;
+  line-height: 1.3;
+}
+
+.wheels-badge--best-seller {
+  background-color: var(--wheels-accent);
+  color: var(--wheels-text);
+}
+
+.wheels-badge--limited {
+  background-color: rgba(255, 165, 0, 0.15);
+  color: #FFA500;
+  border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.wheels-badge--new {
+  background-color: rgba(0, 200, 83, 0.12);
+  color: #00C853;
+  border: 1px solid rgba(0, 200, 83, 0.3);
+}
+
+.wheels-product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   12. Fitment Checker
+   -------------------------------------------------------------------------- */
+.wheels-fitment {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-primary);
+  position: relative;
+}
+
+.wheels-fitment__panel {
+  background: var(--wheels-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--wheels-glass-border);
+  border-radius: var(--wheels-radius-xl);
+  padding: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.wheels-fitment__car-silhouette {
+  position: absolute;
+  right: -40px;
+  bottom: -20px;
+  width: 360px;
+  height: auto;
+  opacity: 0.04;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+
+.wheels-fitment__form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wheels-fitment__select-wrapper {
+  position: relative;
+}
+
+.wheels-fitment__select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--wheels-text-muted);
+  border-bottom: 2px solid var(--wheels-text-muted);
+  pointer-events: none;
+}
+
+.wheels-fitment__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.wheels-fitment__result-card {
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius-lg);
+  padding: 20px;
+  text-align: center;
+  transition: border-color var(--wheels-transition);
+}
+
+.wheels-fitment__result-card:hover {
+  border-color: var(--wheels-border-hover);
+}
+
+/* --------------------------------------------------------------------------
+   23. Custom Select Dropdowns
+   -------------------------------------------------------------------------- */
+.wheels-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding: 16px 44px 16px 16px;
+  background-color: var(--wheels-metal);
+  color: var(--wheels-text);
+  font-family: var(--wheels-font-body);
+  font-size: 0.95rem;
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius);
+  cursor: pointer;
+  transition: border-color var(--wheels-transition),
+              box-shadow var(--wheels-transition);
+  outline: none;
+}
+
+.wheels-select:focus {
+  border-color: var(--wheels-accent);
+  box-shadow: 0 0 0 3px var(--wheels-accent-glow);
+}
+
+.wheels-select option {
+  background-color: var(--wheels-metal);
+  color: var(--wheels-text);
+  padding: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Wheel Gallery
+   -------------------------------------------------------------------------- */
+.wheels-gallery {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-secondary);
+  position: relative;
+}
+
+.wheels-gallery__grid {
+  columns: 4;
+  column-gap: 16px;
+}
+
+.wheels-gallery__item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  position: relative;
+  border-radius: var(--wheels-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--wheels-border);
+  transition: border-color var(--wheels-transition),
+              box-shadow var(--wheels-transition);
+}
+
+.wheels-gallery__item:hover {
+  border-color: var(--wheels-border-hover);
+  box-shadow: 0 0 30px var(--wheels-accent-glow);
+}
+
+.wheels-gallery__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--wheels-transition-slow);
+}
+
+.wheels-gallery__item:hover .wheels-gallery__image {
+  transform: scale(1.08);
+}
+
+.wheels-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 11, 0) 40%,
+    rgba(11, 11, 11, 0.8) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--wheels-transition);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.wheels-gallery__item:hover .wheels-gallery__overlay {
+  opacity: 1;
+}
+
+.wheels-gallery__car-name {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  color: var(--wheels-text);
+}
+
+/* --------------------------------------------------------------------------
+   14. Testimonials
+   -------------------------------------------------------------------------- */
+.wheels-testimonials {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-primary);
+  position: relative;
+}
+
+.wheels-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.wheels-testimonials__scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 16px;
+}
+
+.wheels-testimonial-card {
+  background: var(--wheels-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--wheels-glass-border);
+  border-radius: var(--wheels-radius-xl);
+  padding: 32px;
+  scroll-snap-align: start;
+  min-width: 320px;
+  flex-shrink: 0;
+  transition: border-color var(--wheels-transition);
+}
+
+.wheels-testimonial-card:hover {
+  border-color: var(--wheels-border-hover);
+}
+
+.wheels-testimonial-card__quote {
+  font-family: var(--wheels-font-body);
+  font-size: 1rem;
+  color: var(--wheels-text-secondary);
+  line-height: 1.7;
+  margin: 0 0 20px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.wheels-testimonial-card__quote::before {
+  content: '\201C';
+  position: absolute;
+  left: 0;
+  top: -8px;
+  font-size: 2.5rem;
+  color: var(--wheels-accent);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.wheels-testimonial-card__author {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  color: var(--wheels-text);
+  margin: 0 0 4px;
+}
+
+.wheels-testimonial-card__vehicle {
+  font-size: 0.85rem;
+  color: var(--wheels-text-muted);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   24. Star Ratings
+   -------------------------------------------------------------------------- */
+.wheels-stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.wheels-stars__star {
+  color: var(--wheels-accent);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.wheels-stars__star::before {
+  content: '\2605';
+}
+
+.wheels-stars__star--empty {
+  color: var(--wheels-metal-light);
+}
+
+.wheels-stars__star--empty::before {
+  content: '\2606';
+}
+
+/* --------------------------------------------------------------------------
+   15. CTA Banner
+   -------------------------------------------------------------------------- */
+.wheels-cta {
+  position: relative;
+  padding: 80px 0;
+  background-color: var(--wheels-bg-secondary);
+  text-align: center;
+  overflow: hidden;
+}
+
+.wheels-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.01) 2px,
+      rgba(255, 255, 255, 0.01) 4px
+    );
+  pointer-events: none;
+}
+
+.wheels-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--wheels-accent), transparent) 1;
+  animation: borderGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wheels-cta__content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wheels-cta__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--wheels-text);
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.wheels-cta__text {
+  font-family: var(--wheels-font-body);
+  font-size: 1.1rem;
+  color: var(--wheels-text-secondary);
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+.wheels-cta .wheels-btn-primary {
+  box-shadow: var(--wheels-shadow-glow);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   16. Trust Badges
+   -------------------------------------------------------------------------- */
+.wheels-trust {
+  padding: 60px 0;
+  background-color: var(--wheels-bg-primary);
+  border-top: 1px solid var(--wheels-border);
+  border-bottom: 1px solid var(--wheels-border);
+}
+
+.wheels-trust__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.wheels-trust__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  min-width: 140px;
+}
+
+.wheels-trust__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wheels-accent);
+  font-size: 1.8rem;
+}
+
+.wheels-trust__icon svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+}
+
+.wheels-trust__label {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  color: var(--wheels-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   17. Product Page
+   -------------------------------------------------------------------------- */
+.wheels-product {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-primary);
+}
+
+.wheels-product__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.wheels-product__viewer {
+  position: sticky;
+  top: 24px;
+  aspect-ratio: 1 / 1;
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius-xl);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheels-product__viewer canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.wheels-product__details {
+  padding: 16px 0;
+}
+
+.wheels-product__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--wheels-text);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.wheels-product__price {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--wheels-accent);
+  margin: 0 0 24px;
+}
+
+/* Size Selector Pills */
+.wheels-size-selector {
+  margin-bottom: 24px;
+}
+
+.wheels-size-selector__label {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-secondary);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.wheels-size-selector__options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wheels-size-pill {
+  padding: 10px 20px;
+  background: var(--wheels-metal);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius);
+  color: var(--wheels-text-secondary);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--wheels-transition);
+  text-align: center;
+  min-width: 52px;
+}
+
+.wheels-size-pill:hover {
+  border-color: var(--wheels-border-hover);
+  color: var(--wheels-text);
+}
+
+.wheels-size-pill.is-active {
+  background: var(--wheels-accent);
+  border-color: var(--wheels-accent);
+  color: var(--wheels-text);
+}
+
+.wheels-size-pill.is-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Color / Finish Swatches */
+.wheels-finish-selector {
+  margin-bottom: 24px;
+}
+
+.wheels-finish-selector__label {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-secondary);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.wheels-finish-selector__options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wheels-finish-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--wheels-border);
+  cursor: pointer;
+  transition: border-color var(--wheels-transition),
+              box-shadow var(--wheels-transition),
+              transform var(--wheels-transition);
+  position: relative;
+}
+
+.wheels-finish-swatch:hover {
+  border-color: var(--wheels-text-secondary);
+  transform: scale(1.1);
+}
+
+.wheels-finish-swatch.is-active {
+  border-color: var(--wheels-accent);
+  box-shadow: 0 0 0 3px var(--wheels-accent-glow);
+}
+
+.wheels-finish-swatch--chrome {
+  background: linear-gradient(135deg, #e8e8e8 0%, #a0a0a0 30%, #f0f0f0 50%, #909090 70%, #d0d0d0 100%);
+}
+
+.wheels-finish-swatch--matte-black {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #333 100%);
+}
+
+.wheels-finish-swatch--gloss-black {
+  background: linear-gradient(135deg, #444 0%, #111 40%, #555 60%, #111 100%);
+}
+
+.wheels-finish-swatch--gunmetal {
+  background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 40%, #6a6a6a 60%, #444 100%);
+}
+
+.wheels-finish-swatch--bronze {
+  background: linear-gradient(135deg, #cd7f32 0%, #8b5e2a 40%, #daa06d 60%, #a0722a 100%);
+}
+
+.wheels-finish-swatch--brushed-aluminum {
+  background: linear-gradient(135deg, #c0c0c0 0%, #e0e0e0 25%, #a0a0a0 50%, #d8d8d8 75%, #b0b0b0 100%);
+}
+
+.wheels-finish-swatch--hyper-silver {
+  background: linear-gradient(135deg, #d4d4d4 0%, #f5f5f5 30%, #aaa 50%, #e8e8e8 70%, #bbb 100%);
+}
+
+/* Specs Table */
+.wheels-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.wheels-specs-table tr:nth-child(odd) {
+  background: var(--wheels-bg-card);
+}
+
+.wheels-specs-table tr:nth-child(even) {
+  background: transparent;
+}
+
+.wheels-specs-table td {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--wheels-border);
+}
+
+.wheels-specs-table td:first-child {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-muted);
+  width: 40%;
+}
+
+.wheels-specs-table td:last-child {
+  color: var(--wheels-text);
+}
+
+/* Compatible Vehicles */
+.wheels-compatible-vehicles {
+  margin-top: 24px;
+}
+
+.wheels-compatible-vehicles__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-secondary);
+  margin-bottom: 12px;
+}
+
+.wheels-compatible-vehicles__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wheels-compatible-vehicles__item {
+  padding: 6px 14px;
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-secondary);
+}
+
+/* Sticky Add-to-Cart Mobile */
+.wheels-sticky-atc {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   18. Collection Page
+   -------------------------------------------------------------------------- */
+.wheels-collection {
+  padding: 40px 0 var(--wheels-section-padding);
+  background-color: var(--wheels-bg-primary);
+}
+
+.wheels-collection__layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+}
+
+.wheels-filter-sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.wheels-filter-group {
+  margin-bottom: 24px;
+}
+
+.wheels-filter-group__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  color: var(--wheels-text-secondary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--wheels-border);
+}
+
+.wheels-filter-group .wheels-select {
+  margin-bottom: 8px;
+}
+
+.wheels-filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--wheels-text-secondary);
+  transition: color var(--wheels-transition);
+}
+
+.wheels-filter-checkbox:hover {
+  color: var(--wheels-text);
+}
+
+.wheels-filter-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--wheels-metal);
+  border: 1px solid var(--wheels-border);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--wheels-transition),
+              border-color var(--wheels-transition);
+}
+
+.wheels-filter-checkbox input[type="checkbox"]:checked {
+  background: var(--wheels-accent);
+  border-color: var(--wheels-accent);
+}
+
+.wheels-filter-checkbox input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--wheels-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.wheels-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   19. Cart Page
+   -------------------------------------------------------------------------- */
+.wheels-cart {
+  padding: var(--wheels-section-padding) 0;
+  background-color: var(--wheels-bg-primary);
+}
+
+.wheels-cart__items {
+  margin-bottom: 40px;
+}
+
+.wheels-cart-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--wheels-border);
+}
+
+.wheels-cart-item__image {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--wheels-radius);
+  object-fit: contain;
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+}
+
+.wheels-cart-item__title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  color: var(--wheels-text);
+  margin: 0 0 4px;
+}
+
+.wheels-cart-item__variant {
+  font-size: 0.85rem;
+  color: var(--wheels-text-muted);
+  margin: 0;
+}
+
+.wheels-cart-item__quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wheels-cart-item__qty-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wheels-metal);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius);
+  color: var(--wheels-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color var(--wheels-transition),
+              background-color var(--wheels-transition);
+}
+
+.wheels-cart-item__qty-btn:hover {
+  border-color: var(--wheels-accent);
+  background: var(--wheels-metal-light);
+}
+
+.wheels-cart-item__qty-value {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--wheels-text);
+  min-width: 24px;
+  text-align: center;
+}
+
+.wheels-cart-item__price {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--wheels-text);
+  text-align: right;
+}
+
+.wheels-cart__upsells {
+  margin-bottom: 40px;
+}
+
+.wheels-cart__upsells-title {
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  color: var(--wheels-text);
+  margin: 0 0 20px;
+}
+
+.wheels-cart__upsells-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.wheels-cart__summary {
+  background: var(--wheels-bg-card);
+  border: 1px solid var(--wheels-border);
+  border-radius: var(--wheels-radius-xl);
+  padding: 32px;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.wheels-cart__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--wheels-border);
+  font-size: 0.95rem;
+  color: var(--wheels-text-secondary);
+}
+
+.wheels-cart__summary-row:last-of-type {
+  border-bottom: none;
+  padding-top: 16px;
+  font-size: 1.25rem;
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  color: var(--wheels-text);
+}
+
+.wheels-cart__checkout-btn {
+  display: block;
+  width: 100%;
+  padding: 18px 48px;
+  margin-top: 24px;
+  background-color: var(--wheels-accent);
+  color: var(--wheels-text);
+  font-family: var(--wheels-font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: var(--wheels-radius);
+  cursor: pointer;
+  transition: background-color var(--wheels-transition),
+              box-shadow var(--wheels-transition);
+  text-align: center;
+}
+
+.wheels-cart__checkout-btn:hover {
+  background-color: var(--wheels-accent-hover);
+  box-shadow: var(--wheels-shadow-glow);
+}
+
+/* --------------------------------------------------------------------------
+   20. Animations
+   -------------------------------------------------------------------------- */
+.wheels-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.wheels-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--wheels-accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--wheels-accent-glow), 0 0 60px rgba(225, 6, 0, 0.15);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   22. Loading States / Skeleton Loaders
+   -------------------------------------------------------------------------- */
+.wheels-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--wheels-metal);
+  border-radius: var(--wheels-radius);
+}
+
+.wheels-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.wheels-skeleton--viewer {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--wheels-radius-xl);
+}
+
+.wheels-skeleton--text {
+  height: 16px;
+  margin-bottom: 12px;
+  width: 80%;
+}
+
+.wheels-skeleton--text-short {
+  height: 16px;
+  margin-bottom: 12px;
+  width: 40%;
+}
+
+.wheels-skeleton--title {
+  height: 28px;
+  margin-bottom: 16px;
+  width: 60%;
+}
+
+.wheels-skeleton--button {
+  height: 54px;
+  width: 100%;
+  border-radius: var(--wheels-radius);
+}
+
+/* --------------------------------------------------------------------------
+   27. Metallic Gradient Utility
+   -------------------------------------------------------------------------- */
+.wheels-metallic-gradient {
+  background: linear-gradient(
+    135deg,
+    #c0c0c0 0%,
+    #e8e8e8 20%,
+    #8a8a8a 40%,
+    #d4d4d4 55%,
+    #a0a0a0 70%,
+    #e0e0e0 85%,
+    #b0b0b0 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   26. Responsive — 768px Breakpoint
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --wheels-section-padding: 60px;
+  }
+
+  .wheels-container {
+    padding: 0 16px;
+  }
+
+  /* Hero */
+  .wheels-hero {
+    min-height: 500px;
+  }
+
+  .wheels-hero__title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    letter-spacing: 2px;
+  }
+
+  .wheels-hero__subtitle {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .wheels-hero__buttons {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .wheels-hero__buttons .wheels-btn-primary,
+  .wheels-hero__buttons .wheels-btn-secondary {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  /* Categories */
+  .wheels-categories__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* Featured / Product Grid */
+  .wheels-featured__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Fitment Checker */
+  .wheels-fitment__panel {
+    padding: 28px 20px;
+  }
+
+  .wheels-fitment__form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wheels-fitment__car-silhouette {
+    display: none;
+  }
+
+  /* Gallery */
+  .wheels-gallery__grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+
+  .wheels-gallery__item {
+    margin-bottom: 12px;
+  }
+
+  /* Testimonials */
+  .wheels-testimonials__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wheels-testimonial-card {
+    min-width: 280px;
+  }
+
+  /* Product Page */
+  .wheels-product__layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .wheels-product__viewer {
+    position: static;
+  }
+
+  /* Collection Page */
+  .wheels-collection__layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .wheels-filter-sidebar {
+    position: static;
+  }
+
+  .wheels-collection__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Cart */
+  .wheels-cart-item {
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+
+  .wheels-cart-item__quantity {
+    grid-column: 2;
+  }
+
+  .wheels-cart-item__price {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .wheels-cart__upsells-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .wheels-cart__summary {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  /* Sticky ATC Mobile */
+  .wheels-sticky-atc {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: var(--wheels-bg-secondary);
+    border-top: 1px solid var(--wheels-border);
+    padding: 12px 16px;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .wheels-sticky-atc__price {
+    font-family: var(--wheels-font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--wheels-text);
+  }
+
+  .wheels-sticky-atc__btn {
+    padding: 14px 32px;
+    background: var(--wheels-accent);
+    color: var(--wheels-text);
+    font-family: var(--wheels-font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: var(--wheels-radius);
+    cursor: pointer;
+    transition: background-color var(--wheels-transition);
+    flex-shrink: 0;
+  }
+
+  .wheels-sticky-atc__btn:hover {
+    background: var(--wheels-accent-hover);
+  }
+
+  /* Trust Badges */
+  .wheels-trust__row {
+    gap: 24px;
+  }
+
+  .wheels-trust__item {
+    min-width: 100px;
+  }
+
+  /* Buttons */
+  .wheels-btn-primary,
+  .wheels-btn-secondary {
+    padding: 14px 32px;
+    font-size: 0.85rem;
+  }
+
+  /* CTA */
+  .wheels-cta {
+    padding: 60px 0;
+  }
+
+  /* Section Title */
+  .wheels-section-title {
+    margin-bottom: 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   26. Responsive — 480px Breakpoint
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --wheels-section-padding: 40px;
+  }
+
+  .wheels-container {
+    padding: 0 12px;
+  }
+
+  /* Hero */
+  .wheels-hero {
+    min-height: 440px;
+  }
+
+  .wheels-hero__title {
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+  }
+
+  .wheels-hero__subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  /* Categories */
+  .wheels-categories__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wheels-category-card {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Featured / Product Grid */
+  .wheels-featured__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wheels-product-card__body {
+    padding: 16px;
+  }
+
+  /* Gallery */
+  .wheels-gallery__grid {
+    columns: 1;
+  }
+
+  /* Testimonials */
+  .wheels-testimonial-card {
+    min-width: 100%;
+    padding: 24px;
+  }
+
+  /* Product Page */
+  .wheels-product__layout {
+    gap: 24px;
+  }
+
+  .wheels-size-pill {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .wheels-finish-swatch {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Collection Page */
+  .wheels-collection__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Cart */
+  .wheels-cart-item {
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+  }
+
+  .wheels-cart-item__image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .wheels-cart__upsells-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wheels-cart__summary {
+    padding: 24px 16px;
+  }
+
+  /* Buttons */
+  .wheels-btn-primary,
+  .wheels-btn-secondary {
+    padding: 12px 24px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Trust Badges */
+  .wheels-trust {
+    padding: 40px 0;
+  }
+
+  .wheels-trust__row {
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  /* Glass Card */
+  .wheels-glass-card {
+    padding: 20px;
+  }
+
+  /* CTA */
+  .wheels-cta {
+    padding: 40px 0;
+  }
+
+  .wheels-cta__title {
+    font-size: 1.5rem;
+  }
+
+  .wheels-cta__text {
+    font-size: 0.95rem;
+  }
+
+  /* Fitment */
+  .wheels-fitment__panel {
+    padding: 20px 16px;
+  }
+
+  /* Heading sizes */
+  .wheels-heading {
+    font-size: 1.75rem;
+  }
+
+  .wheels-section-title {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+
+  .wheels-section-title::after {
+    width: 50px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Third Column Breakpoint (categories)
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .wheels-categories__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wheels-featured__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wheels-gallery__grid {
+    columns: 3;
+  }
+
+  .wheels-collection__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wheels-cart__upsells-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Additional: Focus & Accessibility
+   -------------------------------------------------------------------------- */
+.wheels-btn-primary:focus-visible,
+.wheels-btn-secondary:focus-visible,
+.wheels-select:focus-visible,
+.wheels-size-pill:focus-visible,
+.wheels-finish-swatch:focus-visible,
+.wheels-filter-checkbox input:focus-visible {
+  outline: 2px solid var(--wheels-accent);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wheels-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

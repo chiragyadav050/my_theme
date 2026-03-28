@@ -1,0 +1,106 @@
+<section class="wheels-section wheels-gallery" id="gallery">
+  <div class="wheels-container">
+    <div class="wheels-section-title wheels-reveal" data-wheels-anim="fade-up">
+      <h2 class="wheels-heading">{{ section.settings.heading | default: "Customer Gallery" }}</h2>
+      <p>{{ section.settings.subheading | default: "See our wheels in action" }}</p>
+      <div class="wheels-divider"></div>
+    </div>
+
+    <div class="wheels-gallery__grid wheels-stagger">
+      {% for block in section.blocks %}
+        <div class="wheels-gallery-item wheels-reveal" data-wheels-anim="fade-up" {{ block.shopify_attributes }}>
+          <div class="wheels-gallery-item__image">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+            {% else %}
+              <div class="wheels-gallery-item__placeholder">
+                <!-- Car silhouette SVG placeholder -->
+                <svg viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 70 L40 70 L50 50 L80 40 L140 40 L160 50 L180 70 L180 75 L20 75Z" stroke="#333" stroke-width="2" fill="none"/>
+                  <circle cx="55" cy="75" r="12" stroke="#333" stroke-width="2" fill="none"/>
+                  <circle cx="155" cy="75" r="12" stroke="#333" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+          <div class="wheels-gallery-item__overlay">
+            <h3>{{ block.settings.car_name | default: "Customer Build" }}</h3>
+            <p>{{ block.settings.wheel_name | default: "" }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wheel Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer Gallery"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "See our wheels in action"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_item",
+      "name": "Gallery Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "car_name",
+          "label": "Car Name",
+          "default": "Customer Build"
+        },
+        {
+          "type": "text",
+          "id": "wheel_name",
+          "label": "Wheel Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wheel Gallery",
+      "blocks": [
+        {
+          "type": "gallery_item",
+          "settings": {
+            "car_name": "BMW M4 Competition",
+            "wheel_name": "Apex EC-7R 19x9.5"
+          }
+        },
+        {
+          "type": "gallery_item",
+          "settings": {
+            "car_name": "Audi RS5 Sportback",
+            "wheel_name": "Vossen HF-5 20x10"
+          }
+        },
+        {
+          "type": "gallery_item",
+          "settings": {
+            "car_name": "Mercedes AMG GT",
+            "wheel_name": "BBS FI-R 20x11"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,135 @@
+<section class="wheels-section wheels-categories" id="categories" data-section-id="{{ section.id }}">
+  <div class="wheels-container">
+    <div class="wheels-section-title wheels-reveal" data-wheels-anim="fade-up">
+      <h2 class="wheels-heading">{{ section.settings.heading | default: "Browse by Category" }}</h2>
+      <p>{{ section.settings.subheading | default: "Find the perfect wheels for your style" }}</p>
+      <div class="wheels-divider"></div>
+    </div>
+
+    <div class="wheels-categories__grid wheels-stagger">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="wheels-category-card wheels-glass-card wheels-reveal" data-wheels-anim="fade-up" {{ block.shopify_attributes }}>
+          <div class="wheels-category-card__image">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'wheels-category-card__img' }}
+            {% else %}
+              <div class="wheels-category-card__placeholder">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+                  <!-- Outer rim -->
+                  <circle cx="60" cy="60" r="55" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+                  <!-- Inner rim -->
+                  <circle cx="60" cy="60" r="42" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+                  <!-- Hub -->
+                  <circle cx="60" cy="60" r="14" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+                  <!-- Center cap -->
+                  <circle cx="60" cy="60" r="6" fill="#ffffff" opacity="0.3"/>
+                  <!-- Spokes -->
+                  <line x1="60" y1="18" x2="60" y2="46" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="60" y1="74" x2="60" y2="102" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="18" y1="60" x2="46" y2="60" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="74" y1="60" x2="102" y2="60" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <!-- Diagonal spokes -->
+                  <line x1="30.3" y1="30.3" x2="46.1" y2="46.1" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="73.9" y1="73.9" x2="89.7" y2="89.7" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="89.7" y1="30.3" x2="73.9" y2="46.1" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <line x1="46.1" y1="73.9" x2="30.3" y2="89.7" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+                  <!-- Tire outline -->
+                  <circle cx="60" cy="60" r="58" stroke="#ffffff" stroke-width="1" opacity="0.2"/>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+          <div class="wheels-category-card__overlay"></div>
+          <div class="wheels-category-card__content">
+            <h3>{{ block.settings.title }}</h3>
+            <span class="wheels-btn-secondary wheels-btn--small">Shop Now</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wheel Categories",
+  "tag": "div",
+  "class": "wheel-categories-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Browse by Category"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Find the perfect wheels for your style"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Category"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wheel Categories",
+      "category": "Custom Wheels",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Luxury Wheels"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Track Wheels"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Off-Road Wheels"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Deep Concave Wheels"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Forged Wheels"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

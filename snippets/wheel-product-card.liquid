@@ -1,0 +1,55 @@
+{% comment %}
+  Render a wheel product card.
+  Usage: {% render 'wheel-product-card', product: product %}
+{% endcomment %}
+
+<div class="wheels-product-card wheels-glass-card">
+  {% if product.metafields.custom.badge %}
+    <div class="wheels-product-card__badge">{{ product.metafields.custom.badge }}</div>
+  {% elsif product.available == false %}
+    <div class="wheels-product-card__badge wheels-product-card__badge--sold-out">Sold Out</div>
+  {% endif %}
+
+  <a href="{{ product.url }}" class="wheels-product-card__link">
+    <div class="wheels-product-card__image">
+      {% if product.featured_image != blank %}
+        {{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', class: 'wheels-product-card__img' }}
+      {% else %}
+        <div class="wheels-product-card__placeholder">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke="#333" stroke-width="2"/>
+            <circle cx="50" cy="50" r="20" stroke="#333" stroke-width="2"/>
+            <circle cx="50" cy="50" r="8" stroke="#333" stroke-width="2"/>
+            {% for i in (0..4) %}
+              <line x1="50" y1="22" x2="50" y2="33" stroke="#333" stroke-width="2" transform="rotate({{ i | times: 72 }} 50 50)"/>
+            {% endfor %}
+          </svg>
+        </div>
+      {% endif %}
+    </div>
+  </a>
+
+  <div class="wheels-product-card__info">
+    <a href="{{ product.url }}">
+      <h3 class="wheels-product-card__title">{{ product.title }}</h3>
+    </a>
+
+    {% if product.variants.size > 1 %}
+      <p class="wheels-product-card__variants">{{ product.variants.size }} options available</p>
+    {% endif %}
+
+    <div class="wheels-product-card__price">
+      <span class="wheels-product-card__amount">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="wheels-product-card__compare">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    <form action="/cart/add" method="post">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="wheels-btn-primary wheels-btn--full" {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}Add to Cart{% else %}Sold Out{% endif %}
+      </button>
+    </form>
+  </div>
+</div>

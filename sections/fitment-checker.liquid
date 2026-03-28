@@ -1,0 +1,75 @@
+<section class="wheels-section wheels-fitment" id="fitment">
+  <div class="wheels-container">
+    <div class="wheels-section-title wheels-reveal" data-wheels-anim="fade-up">
+      <h2 class="wheels-heading">{{ section.settings.heading | default: "Find Your Perfect Fit" }}</h2>
+      <p>{{ section.settings.subheading | default: "Select your vehicle to see compatible wheels" }}</p>
+      <div class="wheels-divider"></div>
+    </div>
+
+    <div class="wheels-fitment__panel wheels-glass-card wheels-reveal" data-wheels-anim="scale-in">
+      <div class="wheels-fitment__selects">
+        <div class="wheels-fitment__field">
+          <label>Car Brand</label>
+          <select id="fitment-make" class="wheels-select">
+            <option value="">Select Brand</option>
+          </select>
+        </div>
+        <div class="wheels-fitment__field">
+          <label>Model</label>
+          <select id="fitment-model" class="wheels-select" disabled>
+            <option value="">Select Model</option>
+          </select>
+        </div>
+        <div class="wheels-fitment__field">
+          <label>Year</label>
+          <select id="fitment-year" class="wheels-select" disabled>
+            <option value="">Select Year</option>
+          </select>
+        </div>
+        <button id="fitment-search" class="wheels-btn-primary" disabled>
+          Search Wheels
+        </button>
+      </div>
+
+      <div id="fitment-results" class="wheels-fitment__results" style="display:none;">
+        <h3>Compatible Wheels for <span id="fitment-vehicle-name"></span></h3>
+        <div class="wheels-fitment__specs">
+          <div class="wheels-fitment__spec-item">
+            <span class="wheels-fitment__spec-label">Bolt Pattern</span>
+            <span id="fitment-bolt" class="wheels-fitment__spec-value">--</span>
+          </div>
+          <div class="wheels-fitment__spec-item">
+            <span class="wheels-fitment__spec-label">Compatible Sizes</span>
+            <div id="fitment-sizes" class="wheels-fitment__sizes"></div>
+          </div>
+        </div>
+        <a href="/collections/all" class="wheels-btn-primary">Browse Compatible Wheels</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fitment Checker",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Perfect Fit"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Select your vehicle to see compatible wheels"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fitment Checker"
+    }
+  ]
+}
+{% endschema %}

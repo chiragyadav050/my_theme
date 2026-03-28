@@ -1,0 +1,110 @@
+<section class="wheels-section wheels-testimonials" id="testimonials">
+  <div class="wheels-container">
+    <div class="wheels-section-title wheels-reveal" data-wheels-anim="fade-up">
+      <h2 class="wheels-heading">{{ section.settings.heading | default: "What Our Customers Say" }}</h2>
+      <div class="wheels-divider"></div>
+    </div>
+
+    <div class="wheels-testimonials__grid wheels-stagger">
+      {% for block in section.blocks %}
+        <div class="wheels-testimonial-card wheels-glass-card wheels-reveal" data-wheels-anim="fade-up" {{ block.shopify_attributes }}>
+          <div class="wheels-stars">
+            {% assign rating = block.settings.rating | default: 5 %}
+            {% for i in (1..5) %}
+              {% if i <= rating %}★{% else %}☆{% endif %}
+            {% endfor %}
+          </div>
+          <blockquote class="wheels-testimonial-card__quote">
+            "{{ block.settings.review_text | default: 'Amazing quality wheels. Perfect fitment and finish.' }}"
+          </blockquote>
+          <div class="wheels-testimonial-card__author">
+            <strong>{{ block.settings.author_name | default: "Customer" }}</strong>
+            <span>{{ block.settings.vehicle | default: "" }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Customers Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Customer"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Amazing quality wheels. Perfect fitment and finish."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "vehicle",
+          "label": "Vehicle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "James R.",
+            "review_text": "Absolutely stunning wheels. The forged construction feels incredibly solid, and the fitment on my M4 was spot-on with zero vibration at highway speeds. Worth every penny.",
+            "rating": 5,
+            "vehicle": "2024 BMW M4 Competition"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Sarah M.",
+            "review_text": "Ordered a set of 20-inch wheels for my RS5 and the finish quality is unreal. The concave profile completely transformed the look of the car. Fast shipping and great packaging too.",
+            "rating": 5,
+            "vehicle": "2023 Audi RS5 Sportback"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "David K.",
+            "review_text": "Third set I have purchased from here. Lightweight forged wheels that actually made a noticeable difference in acceleration and braking. Customer service helped me pick the perfect offset.",
+            "rating": 5,
+            "vehicle": "2024 Porsche 911 GT3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

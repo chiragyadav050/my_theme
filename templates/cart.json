@@ -256,10 +256,17 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "cart_upsells": {
+      "type": "custom-liquid",
+      "settings": {
+        "liquid": "<div class=\"wheels-section wheels-cart-upsells\">\n  <div class=\"wheels-container\">\n    <h3 class=\"wheels-heading\" style=\"text-align:center; margin-bottom: 32px;\">Complete Your Setup</h3>\n    <div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;\">\n      <div class=\"wheels-glass-card\" style=\"padding: 24px; text-align: center;\">\n        <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"#E10600\" stroke-width=\"1.5\" style=\"margin-bottom:16px\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42\"/></svg>\n        <h4 style=\"color:#fff;margin-bottom:8px\">Wheel Bolts Kit</h4>\n        <p style=\"color:#888;font-size:14px;margin-bottom:16px\">Premium grade wheel bolts for secure fitment</p>\n        <span style=\"color:#E10600;font-size:20px;font-weight:700\">$49.99</span>\n      </div>\n      <div class=\"wheels-glass-card\" style=\"padding: 24px; text-align: center;\">\n        <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"#E10600\" stroke-width=\"1.5\" style=\"margin-bottom:16px\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>\n        <h4 style=\"color:#fff;margin-bottom:8px\">Wheel Cleaner Pro</h4>\n        <p style=\"color:#888;font-size:14px;margin-bottom:16px\">Professional-grade wheel cleaner and protectant</p>\n        <span style=\"color:#E10600;font-size:20px;font-weight:700\">$29.99</span>\n      </div>\n      <div class=\"wheels-glass-card\" style=\"padding: 24px; text-align: center;\">\n        <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"#E10600\" stroke-width=\"1.5\" style=\"margin-bottom:16px\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>\n        <h4 style=\"color:#fff;margin-bottom:8px\">Tire Package</h4>\n        <p style=\"color:#888;font-size:14px;margin-bottom:16px\">Premium performance tires mounted and balanced</p>\n        <span style=\"color:#E10600;font-size:20px;font-weight:700\">From $199.99</span>\n      </div>\n    </div>\n  </div>\n</div>"
+      }
     }
   },
   "order": [
     "cart-section",
-    "product_list_NNFgcy"
+    "product_list_NNFgcy",
+    "cart_upsells"
   ]
 }

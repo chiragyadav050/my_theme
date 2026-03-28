@@ -1,0 +1,108 @@
+<section class="wheels-section wheels-hero" data-section-id="{{ section.id }}" style="--overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
+  <!-- 3D Canvas Container -->
+  <div id="hero-wheel-canvas" class="wheels-hero__canvas"></div>
+
+  <!-- Overlay gradient -->
+  <div class="wheels-hero__overlay"></div>
+
+  <!-- Particle effect container (CSS animated dots) -->
+  <div class="wheels-hero__particles">
+    {% for i in (1..24) %}
+      {% assign left_pos = i | times: 4 | modulo: 97 | plus: 1 %}
+      {% assign top_pos = i | times: 7 | modulo: 93 | plus: 3 %}
+      {% assign delay = i | times: 0.3 | modulo: 6 %}
+      {% assign duration = i | modulo: 4 | plus: 3 %}
+      {% assign size = i | modulo: 3 | plus: 2 %}
+      <span
+        class="wheels-hero__particle"
+        style="left: {{ left_pos }}%; top: {{ top_pos }}%; width: {{ size }}px; height: {{ size }}px; animation-delay: {{ delay }}s; animation-duration: {{ duration }}s;"
+      ></span>
+    {% endfor %}
+  </div>
+
+  <!-- Content -->
+  <div class="wheels-container wheels-hero__content">
+    <div class="wheels-hero__text">
+      <h1 class="wheels-heading wheels-hero__title">
+        {{ section.settings.heading | default: "UNLEASH PERFORMANCE" }}
+      </h1>
+      <p class="wheels-hero__subtitle">
+        {{ section.settings.subheading | default: "Premium Alloy Wheels Engineered for Precision" }}
+      </p>
+      <div class="wheels-hero__buttons">
+        <a href="{{ section.settings.button_1_link | default: '/collections/all' }}" class="wheels-btn-primary">
+          {{ section.settings.button_1_text | default: "Browse Wheels" }}
+        </a>
+        <a href="{{ section.settings.button_2_link | default: '#fitment' }}" class="wheels-btn-secondary">
+          {{ section.settings.button_2_text | default: "Find My Fitment" }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="wheels-hero__scroll-indicator">
+    <span>Scroll to Explore</span>
+    <div class="wheels-hero__scroll-arrow"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero 3D Wheel",
+  "tag": "div",
+  "class": "hero-3d-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "UNLEASH PERFORMANCE"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Premium Alloy Wheels Engineered for Precision"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Button 1 Text",
+      "default": "Browse Wheels"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Button 2 Text",
+      "default": "Find My Fitment"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero 3D Wheel",
+      "category": "Custom Wheels"
+    }
+  ]
+}
+{% endschema %}

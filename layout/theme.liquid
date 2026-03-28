@@ -35,6 +35,26 @@
       {%- render 'theme-editor' -%}
     {% endif %}
 
+    <!-- Wheel Theme: Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Wheel Theme: Custom Styles -->
+    {{ 'theme-wheels.css' | asset_url | stylesheet_tag }}
+
+    <!-- Wheel Theme: Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+    <!-- Wheel Theme: GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+    <!-- Wheel Theme: Custom Scripts -->
+    {{ 'wheel-viewer.js' | asset_url | script_tag }}
+    {{ 'animations.js' | asset_url | script_tag }}
+    {{ 'theme-wheels.js' | asset_url | script_tag }}
+
     {{ content_for_header }}
   </head>
 
@@ -131,6 +151,10 @@
 
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
+    {% endif %}
+    <!-- Wheel Theme: SEO structured data -->
+    {% if template contains 'product' %}
+      {% render 'wheel-structured-data', product: product %}
     {% endif %}
   </body>
 </html>

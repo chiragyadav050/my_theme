@@ -1,0 +1,51 @@
+<section class="wheels-section wheels-cta">
+  <div class="wheels-cta__bg wheels-carbon-bg"></div>
+  <div class="wheels-container wheels-cta__content wheels-reveal" data-wheels-anim="scale-in">
+    <h2 class="wheels-heading">{{ section.settings.heading | default: "Ready to Transform Your Ride?" }}</h2>
+    <p>{{ section.settings.subheading | default: "Browse our collection of premium performance wheels" }}</p>
+    <div class="wheels-cta__buttons">
+      <a href="{{ section.settings.button_link | default: '/collections/all' }}" class="wheels-btn-primary wheels-btn--large">
+        {{ section.settings.button_text | default: "Shop All Wheels" }}
+      </a>
+    </div>
+    <div class="wheels-trust wheels-reveal" data-wheels-anim="fade-up">
+      {% render 'trust-badges' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to Transform Your Ride?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Browse our collection of premium performance wheels"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop All Wheels"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Banner"
+    }
+  ]
+}
+{% endschema %}
